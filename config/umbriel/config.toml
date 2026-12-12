@@ -1,0 +1,139 @@
+# ~/.config/umbriel/config.toml  (-> config/umbriel/config.toml in the repo)
+# Converted from Hyprland: autostart, env, variables, settings, keybinds.
+# monitors.lua not converted yet (not provided). Run `umbriel config validate`.
+#
+# NOTE: this file REPLACES Umbriel's packaged config, so every bind you want
+# (including quit and overview) has to be listed here.
+
+[general]
+mod_key = "Super"                    # mainMod = "SUPER"
+focus_on_activate = false
+autostart = [
+  "noctalia",
+  "fcitx5 -d",
+  # Commented out in your autostart.lua, so left off:
+  # "wl-paste --type text --watch cliphist store",
+  # "wl-paste --type image --watch cliphist store",
+  # "serpantinumd start",
+]
+
+[input.keyboard]
+layout = "fr,cn"                     # kb_layout = "fr, cn"
+options = "grp:lalt_lshift_toggle"   # same XKB toggle as Hyprland
+
+[input.touchpad]
+natural_scroll = true
+disable_while_typing = false
+accel_profile = "flat"
+# Three-finger swipe = workspaces is already Umbriel's default.
+
+[input.mouse]
+accel_profile = "flat"
+
+[input.cursor]
+theme = "Wii Pointer"                # from hyprctl setcursor
+size = 24
+
+# From monitors.lua. mode "preferred" and position "auto" are Umbriel's
+# defaults (omitted), so only scale is written out. `umbriel outputs` lists names.
+[output."eDP-1"]
+scale = 1.0
+
+[appearance]
+border_width = 0                     # border_size = 0
+corner_radius = 12                   # rounding = 12
+
+[appearance.blur]
+enabled = true
+passes = 2
+radius = 8                           # blur.size = 8
+optimized = true                     # new_optimizations
+
+[appearance.shadow]
+enabled = false
+
+[layout]
+gap = 4                              # gaps_in = 4 (gaps_out = 6: see notes)
+
+[keybinds]
+# --- Apps ---
+"Mod+Return" = { action = "spawn wezterm", repeat = false }   # terminal
+"Mod+B" = { action = "spawn firefox", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }        # was dolphin
+"Mod+L" = { action = "spawn qylock-lock", repeat = false }
+
+# --- Session / compositor ---
+"Mod+Escape" = "session-quit"
+"Mod+O" = "overview-toggle"
+"Mod+R" = "config-reload"            # was: serpantinum reload
+
+# --- Windows ---
+"Mod+W" = "window-close"
+"Mod+Shift+F" = "window-toggle-floating"
+"Mod+F" = "window-toggle-fullscreen"
+
+# Focus (Mod+arrows)
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+
+# Move (Mod+Ctrl+arrows)
+"Mod+Ctrl+Left" = "window-move-left"
+"Mod+Ctrl+Right" = "window-move-right"
+"Mod+Ctrl+Up" = "window-move-up"
+"Mod+Ctrl+Down" = "window-move-down"
+
+# Resize (Mod+Shift+arrows). Umbriel resizes by fractions, not 50px steps.
+"Mod+Shift+Left" = "window-modify-primary-extent -0.02"
+"Mod+Shift+Right" = "window-modify-primary-extent +0.02"
+"Mod+Shift+Up" = "window-modify-secondary-extent -0.02"
+"Mod+Shift+Down" = "window-modify-secondary-extent +0.02"
+
+# Wheel switches workspaces (was mouse_down / mouse_up)
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+
+# --- Workspaces 1-10 (was serpantinum msg workspace N) ---
+# Number keys on AZERTY need the "cn" layout fallback (see notes).
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+0" = "workspace-switch --index 10"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+"Mod+Shift+0" = "window-move-to-workspace --index 10"
+
+# --- Noctalia shell (replaces your serpantinum / vicinae binds) ---
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }   # was vicinae
+"Mod+G" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false } # was "system"
+"Mod+C" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+Z" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+# No Noctalia panel names found for these yet, check `noctalia msg` / its docs:
+# "Mod+Q" = ...  (music)    "Mod+S" = ...  (calendar)    "Mod+N" = ...  (network)
+# "Mod+V" = ...  (volume)   "Mod+H" = ...  (guide)
+
+# --- Media / volume / brightness (through Noctalia so OSDs show) ---
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"XF86AudioPlay" = { action = "spawn playerctl --ignore-player=kdeconnect play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn playerctl --ignore-player=kdeconnect previous", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn playerctl --ignore-player=kdeconnect next", repeat = false }

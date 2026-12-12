@@ -12,7 +12,6 @@
 
       config.flake.modules.nixos.boot
       config.flake.modules.nixos.locale
-      config.flake.modules.nixos.chinese-input
       config.flake.modules.nixos.networking
       config.flake.modules.nixos.bluetooth
       config.flake.modules.nixos.users
@@ -23,10 +22,10 @@
       config.flake.modules.nixos.spicetify
       config.flake.modules.nixos.keyring
       config.flake.modules.nixos.craftapps
-      config.flake.modules.nixos.openrazer
-      config.flake.modules.nixos.input-remapper
+      config.flake.modules.nixos.chinese-input
+      config.flake.modules.nixos.noctalia
 
-      inputs.serpantinum.nixosModules.default
+    # inputs.serpantinum.nixosModules.default
       inputs.qylock.nixosModules.default
       inputs.home-manager.nixosModules.default
       {

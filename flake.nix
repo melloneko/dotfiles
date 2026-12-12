@@ -9,9 +9,6 @@
     import-tree = {
       url = "github:vic/import-tree";
     };
-    serpantinum = {
-      url = "github:ilyamiro/serpantinum";
-    };
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
     };
@@ -26,6 +23,12 @@
     nix-craftapps = {
           url = "github:olafkfreund/nix-craftapps";
           inputs.nixpkgs.follows = "nixpkgs";
+    };
+    umbriel.url = "github:noctalia-dev/umbriel";
+    luciole.url = "github:noctalia-dev/luciole";
+    noctalia = {
+      url = "github:noctalia-dev/noctalia-shell";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
