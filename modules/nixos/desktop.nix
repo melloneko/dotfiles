@@ -8,7 +8,6 @@
     };
     programs.kdeconnect.enable = true;
 
-    programs.serpantinum.enable = true;
     programs.qylock = {
       enable = true;
       theme = "pixel-dusk-city";

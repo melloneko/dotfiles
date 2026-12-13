@@ -47,7 +47,6 @@
       quickshell
       steam
       osu-lazer-bin
-      modrinth-app
       # Programmation
       starship
       nwg-look
