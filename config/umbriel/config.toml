@@ -137,3 +137,6 @@ gap = 4                              # gaps_in = 4 (gaps_out = 6: see notes)
 "XF86AudioPlay" = { action = "spawn playerctl --ignore-player=kdeconnect play-pause", allow_when_locked = true, repeat = false }
 "XF86AudioPrev" = { action = "spawn playerctl --ignore-player=kdeconnect previous", allow_when_locked = true, repeat = false }
 "XF86AudioNext" = { action = "spawn playerctl --ignore-player=kdeconnect next", repeat = false }
+
+[include.optional]
+files = ["noctalia.toml"]
