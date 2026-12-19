@@ -36,15 +36,13 @@
       wget
       nodejs
       ruby
-      go
       concord-tui
       opencode
       cava
       tmux
-      television
       pdfmm
       nautilus
-      libreoffice
+      monocraft
     ];
   };
 }
