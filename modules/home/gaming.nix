@@ -21,6 +21,7 @@
       prismlauncher
       osu-lazer-bin
       protonplus
+      mangohud
       collection-manager
     ];
   };

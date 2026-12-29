@@ -11,6 +11,12 @@
       openvpn
       syncthing
       pdfmm
+      eza
+      bat
+      jq
+      yq
+      tealdeer
+      duf
     ];
   };
 }

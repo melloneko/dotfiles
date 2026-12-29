@@ -21,6 +21,7 @@
       config.flake.modules.nixos.system
       config.flake.modules.nixos.fonts
       config.flake.modules.nixos.btrfs
+      config.flake.modules.nixos.gaming
       config.flake.modules.nixos.spicetify
       config.flake.modules.nixos.keyring
       config.flake.modules.nixos.craftapps

@@ -3,6 +3,10 @@
   flake.modules.homeManager.zsh = { pkgs, ... }: {
     home.packages = [ pkgs.oh-my-zsh ];
 
+    programs.zoxide.enable = true;
+    programs.fzf.enable = true;
+    programs.direnv.enable = true;
+
     programs.zsh = {
       enable = true;
 

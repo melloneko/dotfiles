@@ -11,6 +11,7 @@
       vscode
       gcc
       gnumake
+      gh
       python3
       nodejs
       ruby
