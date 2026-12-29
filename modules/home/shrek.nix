@@ -6,6 +6,7 @@
   flake.modules.homeManager.shrek = { ... }: {
     imports = [
       config.flake.modules.homeManager.packages
+      config.flake.modules.homeManager.nh
       # config.flake.modules.homeManager.serpantinum
       config.flake.modules.homeManager.vicinae
       config.flake.modules.homeManager.omarchy-theme
