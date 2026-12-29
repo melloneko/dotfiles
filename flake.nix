@@ -21,8 +21,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-craftapps = {
-          url = "github:olafkfreund/nix-craftapps";
-          inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:olafkfreund/nix-craftapps";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     umbriel.url = "github:noctalia-dev/umbriel";
     luciole.url = "github:noctalia-dev/luciole";
