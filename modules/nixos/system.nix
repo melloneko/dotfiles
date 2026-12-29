@@ -1,22 +1,13 @@
-# NixOS-wide package settings: unfree allowance, Steam, fonts, and session env.
-# User-facing packages live in the domain aspects under modules/home/.
+# NixOS-wide settings: unfree allowance, Steam, the home-manager CLI, and
+# session variables. User-facing packages live in modules/home/ domain aspects.
 { ... }:
 {
-  flake.modules.nixos.packages = { pkgs, lib, ... }: {
+  flake.modules.nixos.system = { pkgs, lib, ... }: {
     nixpkgs.config.allowUnfree = true;
 
     programs.steam.enable = true;
 
     environment.systemPackages = [ pkgs.home-manager ];
-
-    fonts.packages = with pkgs; [
-      nerd-fonts.fira-code
-      monaspace
-      nerd-fonts.jetbrains-mono
-      monocraft
-      noto-fonts-cjk-sans
-      noto-fonts-cjk-serif
-    ];
 
     environment.sessionVariables = {
       NIXOS_OZONE_WL = "1";
