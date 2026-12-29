@@ -22,6 +22,8 @@
       config.flake.modules.nixos.fonts
       config.flake.modules.nixos.btrfs
       config.flake.modules.nixos.gaming
+      config.flake.modules.nixos.secrets
+      config.flake.modules.nixos.backups
       config.flake.modules.nixos.spicetify
       config.flake.modules.nixos.keyring
       config.flake.modules.nixos.craftapps
@@ -30,6 +32,7 @@
       config.flake.modules.nixos.openrazer
 
       inputs.qylock.nixosModules.default
+      inputs.sops-nix.nixosModules.sops
       inputs.home-manager.nixosModules.default
       {
         home-manager.useGlobalPkgs = true;

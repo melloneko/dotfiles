@@ -38,6 +38,10 @@
       inputs.nixpkgs.url = "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1151249.cdaea047fcab/nixexprs.tar.zst";
     };
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # import-tree recursively imports every .nix file under ./modules as a
