@@ -8,6 +8,7 @@
       config.flake.modules.homeManager.packages
       config.flake.modules.homeManager.nh
       config.flake.modules.homeManager.omarchy-theme
+      config.flake.modules.homeManager.umbriel
       config.flake.modules.homeManager.starship
       config.flake.modules.homeManager.zsh
     ];
