@@ -5,9 +5,7 @@
       enable = true;
       type = "fcitx5";
       fcitx5 = {
-        # Use the GTK/Qt IM modules instead of the Wayland text-input
-        # frontend: this is the most reliable setup for LibreOffice,
-        # Electron/Chromium and XWayland apps.
+        # Use the Wayland text-input frontend.
         waylandFrontend = true;
         addons = with pkgs.qt6Packages; [
           fcitx5-chinese-addons

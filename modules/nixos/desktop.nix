@@ -49,15 +49,13 @@
         enable = true;
         theme = "pixel-dusk-city";
         sddm.enable = true;
-        quickshell.enable = true; # swap for whichever theme you land on
+        quickshell.enable = true;
       };
 
       # Make the cursor theme discoverable by Qt/Wayland clients (including
       # the quickshell lockscreen) and by the SDDM greeter wrapper.
       environment.systemPackages = [ wiiPointerCursor ];
 
-      # services.displayManager.gdm.enable = true;
-      # services.displayManager.gdm.wayland = true;
       services.displayManager.sddm = {
         enable = true;
         wayland.enable = true;

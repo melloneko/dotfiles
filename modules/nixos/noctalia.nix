@@ -7,7 +7,7 @@
     ];
 
     programs.umbriel.enable = true;  # also installs the portal and a login session
-    programs.luciole.enable = true;  # assumed option name, check the docs
+    programs.luciole.enable = true;
 
     environment.systemPackages = [
       inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default

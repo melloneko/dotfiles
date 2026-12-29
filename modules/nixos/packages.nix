@@ -1,5 +1,4 @@
 { ... }:
-
 {
   flake.modules.nixos.packages = { pkgs, lib, ... }:
   let
@@ -13,20 +12,11 @@
           winetricks -q dotnet48
         fi
         exec wine "$HOME/Games/CollectionManager/CollectionManager.App.WinForms.exe" "$@"
-
       '';
     };
   in
   {
     nixpkgs.config.allowUnfree = true;
-    nixpkgs.overlays = [
-         (final: prev: {
-           modrinth-app-unwrapped = prev.modrinth-app-unwrapped.overrideAttrs (old: {
-             buildInputs = (old.buildInputs or [ ]) ++ [ final.sqlite ];
-             nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.pkg-config ];
-           });
-         })
-       ];
 
     programs.steam.enable = true;
 
@@ -48,15 +38,14 @@
       steam
       osu-lazer-bin
       protonplus
+
       # Programmation
-      starship
       nwg-look
       temurin-bin-25
 
       # Utilities
       kdePackages.kdeconnect-kde
       home-manager
-      # wget
 
       # osu! tools
       collection-manager
