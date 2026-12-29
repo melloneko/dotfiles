@@ -1,6 +1,8 @@
 { ... }:
 {
-  flake.modules.homeManager.zsh = {
+  flake.modules.homeManager.zsh = { pkgs, ... }: {
+    home.packages = [ pkgs.oh-my-zsh ];
+
     programs.zsh = {
       enable = true;
 

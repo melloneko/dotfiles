@@ -1,0 +1,16 @@
+# General-purpose CLI and system utilities.
+{ ... }:
+{
+  flake.modules.homeManager.tools = { pkgs, ... }: {
+    home.packages = with pkgs; [
+      btop
+      fastfetch
+      unzip
+      wget
+      yazi
+      openvpn
+      syncthing
+      pdfmm
+    ];
+  };
+}

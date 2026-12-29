@@ -1,60 +1,19 @@
+# NixOS-wide package settings: unfree allowance, Steam, fonts, and session env.
+# User-facing packages live in the domain aspects under modules/home/.
 { ... }:
 {
-  flake.modules.nixos.packages = { pkgs, lib, ... }:
-  let
-    collection-manager = pkgs.writeShellApplication {
-      name = "collection-manager";
-      runtimeInputs = [ pkgs.wineWow64Packages.stable pkgs.winetricks ];
-      text = ''
-        export WINEPREFIX="$HOME/.local/share/collection-manager"
-        export WINEARCH=win64
-        if [ ! -d "$WINEPREFIX/drive_c/windows/Microsoft.NET" ]; then
-          winetricks -q dotnet48
-        fi
-        exec wine "$HOME/Games/CollectionManager/CollectionManager.App.WinForms.exe" "$@"
-      '';
-    };
-  in
-  {
+  flake.modules.nixos.packages = { pkgs, lib, ... }: {
     nixpkgs.config.allowUnfree = true;
 
     programs.steam.enable = true;
 
-    # List packages installed in system profile. To search, run:
-    # $ nix search wget
-    environment.systemPackages = with pkgs; [
-      # Window Manager
-      hyprland
-      kdePackages.qtmultimedia
-
-      # Music
-      mpv
-      mpd
-      mpc
-      rmpc
-
-      # Gaming
-      quickshell
-      steam
-      osu-lazer-bin
-      protonplus
-
-      # Programmation
-      nwg-look
-      temurin-bin-25
-
-      # Utilities
-      kdePackages.kdeconnect-kde
-      home-manager
-
-      # osu! tools
-      collection-manager
-    ];
+    environment.systemPackages = [ pkgs.home-manager ];
 
     fonts.packages = with pkgs; [
       nerd-fonts.fira-code
       monaspace
       nerd-fonts.jetbrains-mono
+      monocraft
       noto-fonts-cjk-sans
       noto-fonts-cjk-serif
     ];

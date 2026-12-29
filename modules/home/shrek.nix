@@ -5,7 +5,11 @@
 {
   flake.modules.homeManager.shrek = { ... }: {
     imports = [
-      config.flake.modules.homeManager.packages
+      config.flake.modules.homeManager.development
+      config.flake.modules.homeManager.desktop
+      config.flake.modules.homeManager.media
+      config.flake.modules.homeManager.gaming
+      config.flake.modules.homeManager.tools
       config.flake.modules.homeManager.nh
       config.flake.modules.homeManager.omarchy-theme
       config.flake.modules.homeManager.umbriel
