@@ -7,6 +7,10 @@
     programs.nh = {
       enable = true;
       flake = "/home/shrek/nixos-config";
+      clean = {
+        enable = true;
+        extraArgs = "--keep-since 4d --keep 3";
+      };
     };
 
     home.packages = [ pkgs.nix-output-monitor ];

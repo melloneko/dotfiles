@@ -6,6 +6,7 @@
 
     system.autoUpgrade.enable = true;
     system.autoUpgrade.allowReboot = true;
+    system.autoUpgrade.flake = "/home/shrek/nixos-config";
 
     services.printing = {
       enable = true;

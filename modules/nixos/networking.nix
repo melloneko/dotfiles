@@ -5,6 +5,9 @@
     networking.wireless.enable = true;
     networking.networkmanager.enable = true;
 
-    networking.firewall.enable = false;
+    networking.firewall = {
+      enable = true;
+      allowedTCPPorts = [ 22 ];
+    };
   };
 }
