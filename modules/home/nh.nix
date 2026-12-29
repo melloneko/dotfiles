@@ -3,10 +3,10 @@
 # work without passing the flake path; `nix-output-monitor` provides `nom`.
 { ... }:
 {
-  flake.modules.homeManager.nh = { pkgs, ... }: {
+  flake.modules.homeManager.nh = { host, pkgs, ... }: {
     programs.nh = {
       enable = true;
-      flake = "/home/shrek/nixos-config";
+      flake = host.flakeDirectory;
       clean = {
         enable = true;
         extraArgs = "--keep-since 4d --keep 3";

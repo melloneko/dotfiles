@@ -3,7 +3,7 @@
 # defined elsewhere under modules/home/.
 { config, ... }:
 {
-  flake.modules.homeManager.shrek = { ... }: {
+  flake.modules.homeManager.shrek = { host, ... }: {
     imports = [
       config.flake.modules.homeManager.development
       config.flake.modules.homeManager.desktop
@@ -20,8 +20,8 @@
 
     # Home Manager needs a bit of information about you and the paths it
     # should manage.
-    home.username = "shrek";
-    home.homeDirectory = "/home/shrek";
+    home.username = host.username;
+    home.homeDirectory = host.homeDirectory;
 
     # This value determines the Home Manager release that your
     # configuration is compatible with. Don't change it just to match a

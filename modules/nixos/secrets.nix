@@ -8,9 +8,9 @@
 # `sops.secrets.<name>` in this aspect. secrets/ is gitignored.
 { ... }:
 {
-  flake.modules.nixos.secrets = {
+  flake.modules.nixos.secrets = { host, ... }: {
     sops = {
-      age.keyFile = "/home/shrek/.config/sops/age/keys.txt";
+      age.keyFile = "${host.homeDirectory}/.config/sops/age/keys.txt";
       defaultSopsFormat = "yaml";
     };
   };

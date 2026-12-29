@@ -8,15 +8,15 @@
 # The service is conditioned on those paths so it skips cleanly until ready.
 { ... }:
 {
-  flake.modules.nixos.backups = {
+  flake.modules.nixos.backups = { host, ... }: {
     services.restic.backups."home" = {
       repository = "/mnt/backup/restic";
       passwordFile = "/etc/restic/password";
-      paths = [ "/home/shrek" ];
+      paths = [ host.homeDirectory ];
       exclude = [
-        "/home/shrek/.cache"
-        "/home/shrek/Downloads"
-        "/home/shrek/Games"
+        "${host.homeDirectory}/.cache"
+        "${host.homeDirectory}/Downloads"
+        "${host.homeDirectory}/Games"
       ];
       initialize = true;
       pruneOpts = [

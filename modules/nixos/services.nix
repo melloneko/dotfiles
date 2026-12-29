@@ -1,12 +1,12 @@
 { ... }:
 {
-  flake.modules.nixos.services = { pkgs, ... }: {
+  flake.modules.nixos.services = { host, pkgs, ... }: {
     services.upower.enable = true;
     services.power-profiles-daemon.enable = true;
 
     system.autoUpgrade.enable = true;
     system.autoUpgrade.allowReboot = true;
-    system.autoUpgrade.flake = "/home/shrek/nixos-config";
+    system.autoUpgrade.flake = host.flakeDirectory;
 
     services.printing = {
       enable = true;
@@ -26,7 +26,7 @@
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;
         PermitRootLogin = "no";
-        AllowUsers = [ "shrek" ];
+        AllowUsers = [ host.username ];
         MaxAuthTries = 3;
         PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
       };

@@ -1,7 +1,7 @@
 { ... }:
 {
-  flake.modules.nixos.networking = {
-    networking.hostName = "nixos";
+  flake.modules.nixos.networking = { host, ... }: {
+    networking.hostName = host.name;
     networking.wireless.enable = true;
     networking.networkmanager.enable = true;
 

@@ -1,18 +1,18 @@
 { ... }:
 {
-  flake.modules.nixos.audio = {
+  flake.modules.nixos.audio = { host, ... }: {
     services.pipewire.enable = true;
     systemd.services.mpd.environment = {
-      XDG_RUNTIME_DIR = "/run/user/1000";
+      XDG_RUNTIME_DIR = "/run/user/${toString host.uid}";
     };
     services.mpd = {
       enable = true;
-      user = "shrek";
+      user = host.username;
       group = "users";
       settings = {
         port = 6600;
         auto_update = "yes";
-        music_directory = "/home/shrek/Music";
+        music_directory = "${host.homeDirectory}/Music";
         audio_output = [
           {
             type = "pipewire";

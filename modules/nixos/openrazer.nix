@@ -2,11 +2,11 @@
 # dependencies (no GUI front-end).
 { ... }:
 {
-  flake.modules.nixos.openrazer = { pkgs, ... }: {
+  flake.modules.nixos.openrazer = { host, pkgs, ... }: {
     hardware.openrazer = {
       enable = true;
       # Re-login once after enabling so the user is in the "openrazer" group.
-      users = [ "shrek" ];
+      users = [ host.username ];
     };
 
     environment.systemPackages = [ pkgs.razer-cli ];

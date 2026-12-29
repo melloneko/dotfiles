@@ -1,15 +1,15 @@
 { ... }:
 {
-  flake.modules.nixos.users = { pkgs, ... }: {
-    users.users."shrek" = {
+  flake.modules.nixos.users = { host, pkgs, ... }: {
+    users.users.${host.username} = {
       isNormalUser = true;
-      description = "shrek";
+      description = host.username;
       extraGroups = [ "networkmanager" "wheel" ];
     };
     users.defaultUserShell = pkgs.zsh;
     programs.zsh.enable = true;
     system.activationScripts.fixHomePerms = ''
-      chmod 711 /home/shrek
+      chmod 711 ${host.homeDirectory}
     '';
   };
 }
