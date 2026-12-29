@@ -25,25 +25,26 @@
       url = "github:olafkfreund/nix-craftapps";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    umbriel = {
-      url = "github:noctalia-dev/umbriel";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Noctalia, Umbriel and Luciole are published on noctalia.cachix.org.
+    # Do NOT set inputs.nixpkgs.follows on these: overriding their nixpkgs
+    # changes the derivation hashes and causes cache misses. The `cachix`
+    # branch always points at the most recently cached commit.
+    umbriel.url = "github:noctalia-dev/umbriel";
+    # Luciole declares a floating channel tarball for nixpkgs, so on channel
+    # bumps its hash drifts away from the cached build. Pin it to the channel
+    # revision noctalia.cachix.org built against.
     luciole = {
-      url = "github:noctalia-dev/luciole";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/luciole/cachix";
+      inputs.nixpkgs.url = "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1151249.cdaea047fcab/nixexprs.tar.zst";
     };
-    noctalia = {
-      url = "github:noctalia-dev/noctalia-shell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
   };
 
   # import-tree recursively imports every .nix file under ./modules as a
   # flake-parts module. No manual "imports = [ ... ]" list to maintain —
   # dropping a new file in ./modules is enough for it to be picked up.
   outputs = inputs:
-    inputs.flake-parts.lib.mkFlake { inherit inputs; } (
+    (inputs.flake-parts.lib.mkFlake { inherit inputs; } (
       inputs.import-tree ./modules
     );
 }
