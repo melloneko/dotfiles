@@ -24,6 +24,7 @@
       config.flake.modules.nixos.craftapps
       config.flake.modules.nixos.chinese-input
       config.flake.modules.nixos.noctalia
+      config.flake.modules.nixos.openrazer
 
     # inputs.serpantinum.nixosModules.default
       inputs.qylock.nixosModules.default
