@@ -47,6 +47,7 @@
       quickshell
       steam
       osu-lazer-bin
+      protonplus
       # Programmation
       starship
       nwg-look
