@@ -46,5 +46,14 @@
   outputs = inputs:
     (inputs.flake-parts.lib.mkFlake { inherit inputs; } (
       inputs.import-tree ./modules
-    );
+    )) // {
+      # Flake-level cache declaration: applies to `nix`/`nh` commands using this
+      # flake even before the NixOS config (modules/nixos/noctalia.nix) is active.
+      nixConfig = {
+        extra-substituters = [ "https://noctalia.cachix.org" ];
+        extra-trusted-public-keys = [
+          "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+        ];
+      };
+    };
 }
