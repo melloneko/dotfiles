@@ -1,6 +1,5 @@
 # ~/.config/umbriel/config.toml  (-> config/umbriel/config.toml in the repo)
-# Converted from Hyprland: autostart, env, variables, settings, keybinds.
-# monitors.lua not converted yet (not provided). Run `umbriel config validate`.
+# Run `umbriel config validate` to check this file.
 #
 # NOTE: this file REPLACES Umbriel's packaged config, so every bind you want
 # (including quit and overview) has to be listed here.
@@ -11,10 +10,6 @@ focus_on_activate = false
 autostart = [
   "noctalia",
   "fcitx5 -d",
-  # Commented out in your autostart.lua, so left off:
-  # "wl-paste --type text --watch cliphist store",
-  # "wl-paste --type image --watch cliphist store",
-  # "serpantinumd start",
 ]
 
 [input.keyboard]
@@ -65,7 +60,7 @@ gap = 4                              # gaps_in = 4 (gaps_out = 6: see notes)
 # --- Session / compositor ---
 "Mod+Escape" = "session-quit"
 "Mod+O" = "overview-toggle"
-"Mod+R" = "config-reload"            # was: serpantinum reload
+"Mod+R" = "config-reload"
 
 # --- Windows ---
 "Mod+W" = "window-close"
@@ -94,7 +89,7 @@ gap = 4                              # gaps_in = 4 (gaps_out = 6: see notes)
 "Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
 "Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
 
-# --- Workspaces 1-10 (was serpantinum msg workspace N) ---
+# --- Workspaces 1-10 ---
 # Number keys on AZERTY need the "cn" layout fallback (see notes).
 "Mod+1" = "workspace-switch --index 1"
 "Mod+2" = "workspace-switch --index 2"
@@ -117,8 +112,8 @@ gap = 4                              # gaps_in = 4 (gaps_out = 6: see notes)
 "Mod+Shift+9" = "window-move-to-workspace --index 9"
 "Mod+Shift+0" = "window-move-to-workspace --index 10"
 
-# --- Noctalia shell (replaces your serpantinum / vicinae binds) ---
-"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }   # was vicinae
+# --- Noctalia shell ---
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+G" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false } # was "system"
 "Mod+C" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+Z" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }

@@ -7,12 +7,9 @@
     imports = [
       config.flake.modules.homeManager.packages
       config.flake.modules.homeManager.nh
-      # config.flake.modules.homeManager.serpantinum
-      config.flake.modules.homeManager.vicinae
       config.flake.modules.homeManager.omarchy-theme
       config.flake.modules.homeManager.starship
       config.flake.modules.homeManager.zsh
-      config.flake.modules.homeManager.input-remapper
     ];
 
     # Home Manager needs a bit of information about you and the paths it

@@ -26,7 +26,6 @@
       config.flake.modules.nixos.noctalia
       config.flake.modules.nixos.openrazer
 
-    # inputs.serpantinum.nixosModules.default
       inputs.qylock.nixosModules.default
       inputs.home-manager.nixosModules.default
       {
