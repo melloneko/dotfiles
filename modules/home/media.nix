@@ -12,5 +12,7 @@
       ani-cli
       pulseaudio
     ];
+
+    xdg.configFile."rmpc".source = ../../config/rmpc;
   };
 }
