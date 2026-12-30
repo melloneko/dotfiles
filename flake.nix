@@ -1,5 +1,8 @@
 {
   inputs = {
+    mango.url = "github:mangowm/mango";
+    mango.inputs.nixpkgs.follows = "nixpkgs";
+    DarkShadowShell.url = "github:shadowww-dev/DarkShadowShell";
     # Channel tarball instead of github:nixos/nixpkgs to avoid GitHub API
     # rate limits on `nix flake update`.
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";

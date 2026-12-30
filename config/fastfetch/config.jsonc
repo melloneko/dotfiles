@@ -1,58 +1,42 @@
+// DarkShadow's Shell: Settings > Desktop > Look & Feel writes this file. Your own: remove this line.
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
   "logo": {
-    "type": "small",
-    "color": {
-      "1": "#00f0ff",
-      "2": "#ffb800",
-      "3": "#00ff66"
-    },
-    "padding": {
-      "top": 1,
-      "left": 2,
-      "right": 3
-    }
-  },
-  "display": {
-    "separator": "  ",
-    "color": {
-      "separator": "#00f0ff"
-    }
+    "source": "NixOs",
+    "type": "small"
   },
   "modules": [
-    "break",
+    "title",
     {
-      "type": "title",
-      "format": "{1}",
-      "color": {
-        "user": "#00f0ff"
-      }
+      "type": "separator"
     },
-    "break",
     {
       "type": "os",
-      "key": "󱄅 os ",
-      "keyColor": "#00f0ff"
+      "key": "  OS"
     },
     {
-      "type": "cpu",
-      "key": " cpu",
-      "keyColor": "#ffb800"
-    },
-    {
-      "type": "memory",
-      "key": "󰘚 ram",
-      "keyColor": "#00ff66"
+      "type": "wm",
+      "key": "  WM"
     },
     {
       "type": "shell",
-      "key": " sh ",
-      "keyColor": "#e600ff"
+      "key": "  Shell"
     },
-    "break",
     {
-      "type": "colors",
-      "symbol": "circle"
+      "type": "terminal",
+      "key": "  Terminal"
+    },
+    {
+      "type": "memory",
+      "key": "󰍛  Memory"
+    },
+    {
+      "type": "player",
+      "key": "  Player"
+    },
+    {
+      "type": "media",
+      "key": "  Song"
     }
   ]
 }

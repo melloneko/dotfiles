@@ -24,6 +24,7 @@
       opencode
       concord-tui
       tmux
+      ghostty
     ];
 
     xdg.configFile = {
