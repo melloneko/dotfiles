@@ -12,8 +12,16 @@
         name = "Fira Code";
         size = 11;
       };
-      gtk3.extraCss = builtins.readFile ../../config/theme/gtk-3.0/gtk.css;
-      gtk4.extraCss = builtins.readFile ../../config/theme/gtk-4.0/gtk.css;
+      # DarkShadow's Shell manages settings.ini (cursor, font, scheme) itself,
+      # so keep our CSS overrides but let it own the generated INI files.
+      gtk3 = {
+        enable = false;
+        extraCss = builtins.readFile ../../config/theme/gtk-3.0/gtk.css;
+      };
+      gtk4 = {
+        enable = false;
+        extraCss = builtins.readFile ../../config/theme/gtk-4.0/gtk.css;
+      };
     };
 
     # qt6ct's platform theme is selected manually below: Home Manager's
