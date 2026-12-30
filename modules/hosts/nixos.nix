@@ -33,7 +33,6 @@ in
       config.flake.modules.nixos.gaming
       config.flake.modules.nixos.secrets
       config.flake.modules.nixos.backups
-      config.flake.modules.nixos.impermanence
       config.flake.modules.nixos.spicetify
       config.flake.modules.nixos.keyring
       config.flake.modules.nixos.craftapps
@@ -43,7 +42,6 @@ in
 
       inputs.qylock.nixosModules.default
       inputs.sops-nix.nixosModules.sops
-      inputs.impermanence.nixosModules.impermanence
       inputs.home-manager.nixosModules.default
       ({ host, ... }: {
         home-manager.useGlobalPkgs = true;

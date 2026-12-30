@@ -42,7 +42,6 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    impermanence.url = "github:nix-community/impermanence";
   };
 
   # import-tree recursively imports every .nix file under ./modules as a
