@@ -4,58 +4,91 @@
     programs.starship = {
       enable = true;
       enableZshIntegration = true;
+      # Based on the official "gruvbox-rainbow" preset, adapted to keep our
+      # NixOS glyph, clock, breadcrumb path, language modules, and vi_mode.
+      presets = [ "gruvbox-rainbow" ];
       settings = {
-        # Clock + breadcrumbs + language/runtime versions + git + vi mode.
-        # $time is the local clock; language/runtime modules are pulled in via
-        # $all (starship deduplicates modules already named in `format`).
-        format = "[ ](bold #82d3e0)$time$directory$all$vi_mode$character";
-        add_newline = false;
+        format = ''
+          [](color_orange)\
+          [ ](bg:color_orange fg:color_fg0)\
+          $username\
+          [](bg:color_yellow fg:color_orange)\
+          $directory\
+          [](fg:color_yellow bg:color_aqua)\
+          $git_branch\
+          $git_status\
+          [](fg:color_aqua bg:color_blue)\
+          $all\
+          $nix_shell\
+          [](fg:color_blue bg:color_bg3)\
+          [](fg:color_bg3 bg:color_bg1)\
+          $time\
+          $vi_mode\
+          [ ](fg:color_bg1)\
+          $line_break$character
+        '';
 
-        time = {
-          disabled = false;
-          style = "#899294";
-          time_format = "%H:%M";
-          format = "[🕙 $time]($style) ";
+        palette = "gruvbox_dark";
+        palettes.gruvbox_dark = {
+          color_fg0 = "#fbf1c7";
+          color_bg1 = "#3c3836";
+          color_bg3 = "#665c54";
+          color_blue = "#458588";
+          color_aqua = "#689d6a";
+          color_green = "#98971a";
+          color_orange = "#d65d0e";
+          color_purple = "#b16286";
+          color_red = "#cc241d";
+          color_yellow = "#d79921";
         };
 
-        # Breadcrumb-style path: replace separators with a styled divider.
+        os = {
+          disabled = false;
+          style = "bg:color_orange fg:color_fg0";
+          symbols.NixOS = " ";
+        };
+        username = {
+          show_always = true;
+          style_user = "bg:color_orange fg:color_fg0";
+          style_root = "bg:color_orange fg:color_fg0";
+          format = "[$user ]($style)";
+        };
         directory = {
+          style = "fg:color_fg0 bg:color_yellow";
+          format = "[  $path ]($style)";
           truncation_length = 4;
-          style = "bold #bac6ea";
-          format = "[$path]($style) ";
+          truncation_symbol = "…/";
           substitutions = [
             { from = "/"; to = "  "; }
+            { from = "Documents"; to = "󰈙 "; }
+            { from = "Downloads"; to = " "; }
+            { from = "Music"; to = "󰝚 "; }
+            { from = "Pictures"; to = " "; }
           ];
         };
-
-        vi_mode = {
-          format = "[$mode]($style) ";
-          style = "bold #82d3e0";
-          symbols = {
-            viins = "I";
-            vicmd = "N";
-          };
-        };
-        git_branch = {
-          style = "bold #82d3e0";
-        };
-        character = {
-          success_symbol = "[❯](bold #82d3e0)";
-          error_symbol = "[❯](bold #ffb4ab)";
-          vimcmd_symbol = "[❮](bold #82d3e0)";
-        };
-        cmd_duration = {
-          min_time = 2000;
-          format = " took [$duration]($style)";
+        time = {
+          disabled = false;
+          time_format = "%R";
+          style = "bg:color_bg1";
+          format = "[[  $time ](fg:color_fg0 bg:color_bg1)]($style)";
         };
         nix_shell = {
           symbol = " ";
-          style = "bold #82d3e0";
+          style = "fg:color_fg0 bg:color_bg3";
+          format = "[[ $symbol$state( \\($name\\)) ](fg:color_fg0 bg:color_bg3)]($style)";
         };
-        hostname = {
-          format = "[$hostname]($style) ";
-          style = "#899294";
-          ssh_only = false;
+        vi_mode = {
+          format = "[$mode ]($style)";
+          style = "bold fg:color_green bg:color_bg1";
+          symbols = { viins = "I"; vicmd = "N"; };
+        };
+        character = {
+          success_symbol = "[](bold fg:color_green)";
+          error_symbol = "[](bold fg:color_red)";
+          vimcmd_symbol = "[](bold fg:color_green)";
+          vimcmd_replace_one_symbol = "[](bold fg:color_purple)";
+          vimcmd_replace_symbol = "[](bold fg:color_purple)";
+          vimcmd_visual_symbol = "[](bold fg:color_yellow)";
         };
       };
     };
