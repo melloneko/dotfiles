@@ -8,25 +8,7 @@
       # NixOS glyph, clock, breadcrumb path, language modules, and vi_mode.
       presets = [ "gruvbox-rainbow" ];
       settings = {
-        format = ''
-          [](color_orange)\
-          [ ](bg:color_orange fg:color_fg0)\
-          $username\
-          [](bg:color_yellow fg:color_orange)\
-          $directory\
-          [](fg:color_yellow bg:color_aqua)\
-          $git_branch\
-          $git_status\
-          [](fg:color_aqua bg:color_blue)\
-          $all\
-          $nix_shell\
-          [](fg:color_blue bg:color_bg3)\
-          [](fg:color_bg3 bg:color_bg1)\
-          $time\
-          $vi_mode\
-          [ ](fg:color_bg1)\
-          $line_break$character
-        '';
+        format = "[](color_orange)[ ](bg:color_orange fg:color_fg0)$username[](bg:color_yellow fg:color_orange)$directory[](fg:color_yellow bg:color_aqua)$git_branch$git_status[](fg:color_aqua bg:color_blue)$all$nix_shell[](fg:color_blue bg:color_bg3)[](fg:color_bg3 bg:color_bg1)$time$vi_mode[ ](fg:color_bg1)$line_break$character";
 
         palette = "gruvbox_dark";
         palettes.gruvbox_dark = {
