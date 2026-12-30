@@ -5,7 +5,6 @@
     home.packages = with pkgs; [
       git
       lazygit
-      neovim
       vim
       zed-editor
       vscode
@@ -26,11 +25,5 @@
       tmux
       ghostty
     ];
-
-    xdg.configFile = {
-      "nvim/init.lua".source = ../../config/nvim/init.lua;
-      "nvim/lua".source = ../../config/nvim/lua;
-      "nvim/.stylua.toml".source = ../../config/nvim/.stylua.toml;
-    };
   };
 }

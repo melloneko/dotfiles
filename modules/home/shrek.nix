@@ -6,6 +6,7 @@
   flake.modules.homeManager.shrek = { host, ... }: {
     imports = [
       config.flake.modules.homeManager.development
+      config.flake.modules.homeManager.lunarvim
       config.flake.modules.homeManager.desktop
       config.flake.modules.homeManager.media
       config.flake.modules.homeManager.gaming

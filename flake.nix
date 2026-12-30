@@ -45,6 +45,10 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    lunarvim = {
+      url = "github:LunarVim/LunarVim";
+      flake = false;
+    };
   };
 
   # import-tree recursively imports every .nix file under ./modules as a

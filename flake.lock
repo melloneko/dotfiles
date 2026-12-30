@@ -161,6 +161,22 @@
         "type": "github"
       }
     },
+    "lunarvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1749135930,
+        "narHash": "sha256-RPWDuFGNOvWL8citQId6YYi3Kxb/AO6VMaQZb6UZCiY=",
+        "owner": "LunarVim",
+        "repo": "LunarVim",
+        "rev": "aa51c20f3404cb482e9c6fd6e5e4a4bf5b1612aa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "LunarVim",
+        "repo": "LunarVim",
+        "type": "github"
+      }
+    },
     "mango": {
       "inputs": {
         "flake-parts": "flake-parts_2",
@@ -332,6 +348,7 @@
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "luciole": "luciole",
+        "lunarvim": "lunarvim",
         "mango": "mango",
         "nix-craftapps": "nix-craftapps",
         "nixpkgs": "nixpkgs_2",
