@@ -7,12 +7,6 @@
     programs.fzf.enable = true;
     programs.direnv.enable = true;
 
-    # Stale .zshrc from the previous Home Manager generation; let Home Manager
-    # replace it with its generated zsh init.
-    home.file = {
-      "./.zshrc".force = true;
-    };
-
     programs.zsh = {
       enable = true;
 
