@@ -41,7 +41,6 @@ in
       config.flake.modules.nixos.noctalia
       config.flake.modules.nixos.openrazer
 
-      inputs.qylock.nixosModules.default
       inputs.sops-nix.nixosModules.sops
       inputs.home-manager.nixosModules.default
       ({ host, ... }: {

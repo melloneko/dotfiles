@@ -45,15 +45,12 @@
       };
       programs.kdeconnect.enable = true;
 
-      programs.qylock = {
-        enable = true;
-        theme = "pixel-dusk-city";
-        sddm.enable = true;
-        quickshell.enable = true;
-      };
+      # DarkShadow's Shell provides the lock screen (rice-lock now / SUPER+L),
+      # and its SDDM login screen is enabled in modules/nixos/shadows.nix.
+      boot.plymouth.enable = true;
 
-      # Make the cursor theme discoverable by Qt/Wayland clients (including
-      # the quickshell lockscreen) and by the SDDM greeter wrapper.
+      # Make the cursor theme discoverable by Qt/Wayland clients and the SDDM
+      # greeter wrapper.
       environment.systemPackages = [ wiiPointerCursor ];
 
       services.displayManager.sddm = {

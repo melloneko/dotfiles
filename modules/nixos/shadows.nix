@@ -9,6 +9,9 @@
 
     programs.mango.enable = true;
     programs.luciole.enable = true;
-    programs.shadows-shell.user = "shrek";
+    programs.shadows-shell = {
+      user = "shrek";
+      sddm = true; # DarkShadow's Material 3 login screen
+    };
   };
 }

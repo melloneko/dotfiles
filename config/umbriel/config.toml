@@ -55,7 +55,7 @@ gap = 4                              # gaps_in = 4 (gaps_out = 6: see notes)
 "Mod+Return" = { action = "spawn wezterm", repeat = false }   # terminal
 "Mod+B" = { action = "spawn firefox", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }        # was dolphin
-"Mod+L" = { action = "spawn qylock-lock", repeat = false }
+"Mod+L" = { action = "spawn rice-lock now", repeat = false }
 
 # --- Session / compositor ---
 "Mod+Escape" = "session-quit"
