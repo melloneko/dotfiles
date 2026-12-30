@@ -7,6 +7,10 @@
     programs.fzf.enable = true;
     programs.direnv.enable = true;
 
+    # gcr-ssh-agent keeps the SSH key cached; new shells need its socket to
+    # find it without prompting for a passphrase.
+    home.sessionVariables.SSH_AUTH_SOCK = "/run/user/1000/gcr/ssh";
+
     programs.zsh = {
       enable = true;
 
