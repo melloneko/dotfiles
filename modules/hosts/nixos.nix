@@ -5,7 +5,7 @@
 { inputs, config, ... }:
 let
   host = {
-    name = "nixos";
+    name = "donkey";
     username = "shrek";
     homeDirectory = "/home/shrek";
     flakeDirectory = "/home/shrek/nixos-config";
@@ -13,7 +13,7 @@ let
   };
 in
 {
-  flake.nixosConfigurations.nixos = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.donkey = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
     specialArgs = { inherit inputs host; };
     modules = [

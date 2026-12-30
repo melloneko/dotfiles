@@ -15,7 +15,7 @@
       shellAliases = {
         update = "nix flake update --flake ~/nixos-config";
         rebuild = "sudo nixos-rebuild switch --flake ~/nixos-config";
-        clean = "nix-collect-garbage -d && sudo nixos-rebuild boot --flake ~/nixos-config#nixos";
+        clean = "nix-collect-garbage -d && sudo nixos-rebuild boot --flake ~/nixos-config#donkey";
         opti = "nix store optimise";
       };
       history = {
