@@ -24,11 +24,10 @@
       url = "github:olafkfreund/nix-craftapps";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Noctalia, Umbriel and Luciole are published on noctalia.cachix.org.
+    # Noctalia and Luciole are published on noctalia.cachix.org.
     # Do NOT set inputs.nixpkgs.follows on these: overriding their nixpkgs
     # changes the derivation hashes and causes cache misses. The `cachix`
     # branch always points at the most recently cached commit.
-    umbriel.url = "github:noctalia-dev/umbriel";
     # Luciole declares a floating channel tarball for nixpkgs, so on channel
     # bumps its hash drifts away from the cached build. Pin it to the channel
     # revision noctalia.cachix.org built against.

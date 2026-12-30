@@ -1,0 +1,28 @@
+# DarkShadow's Shell: written again when the wallpaper changes
+font-family = JetBrainsMono Nerd Font
+font-size = 11
+window-padding-x = 10
+window-padding-y = 10
+background-opacity = 0.85
+command = /etc/profiles/per-user/shrek/bin/zsh
+background = #0e1415
+foreground = #dee3e5
+cursor-color = #82d3e0
+selection-background = #82d3e0
+selection-foreground = #00363d
+palette = 0=#0e1415
+palette = 1=#ffb4ab
+palette = 2=#bac6ea
+palette = 3=#82d3e0
+palette = 4=#b1cbd0
+palette = 5=#bac6ea
+palette = 6=#82d3e0
+palette = 7=#dee3e5
+palette = 8=#899294
+palette = 9=#ffb4ab
+palette = 10=#bac6ea
+palette = 11=#82d3e0
+palette = 12=#b1cbd0
+palette = 13=#bac6ea
+palette = 14=#82d3e0
+palette = 15=#dee3e5

@@ -13,8 +13,8 @@
       config.flake.modules.homeManager.tools
       config.flake.modules.homeManager.nh
       config.flake.modules.homeManager.omarchy-theme
-      config.flake.modules.homeManager.umbriel
       config.flake.modules.homeManager.zed
+      config.flake.modules.homeManager.ghostty
       config.flake.modules.homeManager.starship
       config.flake.modules.homeManager.zsh
     ];
