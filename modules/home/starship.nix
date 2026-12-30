@@ -8,7 +8,7 @@
         # Clock + breadcrumbs + language/runtime versions + git + vi mode.
         # $time is the local clock; language/runtime modules are pulled in via
         # $all (starship deduplicates modules already named in `format`).
-        format = "$time$directory$all$vi_mode$character";
+        format = "[ ](bold #82d3e0)$time$directory$all$vi_mode$character";
         add_newline = false;
 
         time = {
@@ -47,6 +47,10 @@
         cmd_duration = {
           min_time = 2000;
           format = " took [$duration]($style)";
+        };
+        nix_shell = {
+          symbol = " ";
+          style = "bold #82d3e0";
         };
         hostname = {
           format = "[$hostname]($style) ";
