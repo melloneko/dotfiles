@@ -20,6 +20,7 @@
       tree-sitter
       ripgrep
       fd
+      nixfmt-rfc-style
       opencode
       concord-tui
       tmux
@@ -28,7 +29,6 @@
     xdg.configFile = {
       "nvim/init.lua".source = ../../config/nvim/init.lua;
       "nvim/lua".source = ../../config/nvim/lua;
-      "nvim/lazy-lock.json".source = ../../config/nvim/lazy-lock.json;
       "nvim/.stylua.toml".source = ../../config/nvim/.stylua.toml;
     };
   };

@@ -29,6 +29,10 @@
         setopt beep nomatch notify
         unsetopt extendedglob
 
+        nvim() {
+          XDG_CONFIG_HOME="$HOME/nixos-config/config" command nvim "$@"
+        }
+
         fastfetch
       '';
     };
