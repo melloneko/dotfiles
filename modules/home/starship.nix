@@ -5,7 +5,29 @@
       enable = true;
       enableZshIntegration = true;
       settings = {
-        format = "$directory$git_branch$git_status$vi_mode$character";
+        # Clock + breadcrumbs + language/runtime versions + git + vi mode.
+        # $time is the local clock; language/runtime modules are pulled in via
+        # $all (starship deduplicates modules already named in `format`).
+        format = "$time$directory$all$vi_mode$character";
+        add_newline = false;
+
+        time = {
+          disabled = false;
+          style = "#899294";
+          time_format = "%H:%M";
+          format = "[🕙 $time]($style) ";
+        };
+
+        # Breadcrumb-style path: replace separators with a styled divider.
+        directory = {
+          truncation_length = 4;
+          style = "bold #bac6ea";
+          format = "[$path]($style) ";
+          substitutions = [
+            { from = "/"; to = "  "; }
+          ];
+        };
+
         vi_mode = {
           format = "[$mode]($style) ";
           style = "bold #82d3e0";
@@ -13,10 +35,6 @@
             viins = "I";
             vicmd = "N";
           };
-        };
-        directory = {
-          truncation_length = 4;
-          style = "bold #bac6ea";
         };
         git_branch = {
           style = "bold #82d3e0";
