@@ -39,7 +39,6 @@ in
       config.flake.modules.nixos.chinese-input
       config.flake.modules.nixos.shadows
       config.flake.modules.nixos.openrazer
-      config.flake.modules.nixos.ollama
 
       inputs.qylock.nixosModules.default
       inputs.sops-nix.nixosModules.sops

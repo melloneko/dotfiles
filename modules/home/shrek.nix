@@ -16,7 +16,6 @@
       config.flake.modules.homeManager.zed
       config.flake.modules.homeManager.starship
       config.flake.modules.homeManager.zsh
-      config.flake.modules.homeManager.ollama
     ];
 
     # Home Manager needs a bit of information about you and the paths it
